@@ -76,3 +76,219 @@ AOS와 Swiper는 수업에서 연결하는 방법을 배워서 골랐고, vanill
    - 비어 있거나 이메일 형식이 틀리면 칸 아래에 빨간 에러 문구를 보여 줍니다.
 5. 라이브러리
    - 메인 페이지에 AOS(섹션 등장), Swiper(체험 사진 슬라이더), vanilla-tilt(체험 카드 기울기), Lightbox2(사진 크게 보기)를 씁니다.
+
+# 코드 설명
+
+## 문항 1. JavaScript: 다크모드 토글 흐름
+
+다크모드 버튼은 두 페이지(index.html, contact.html)의 헤더에 똑같이 있고, 두 페이지 모두 `js/script.js`를 불러옵니다.
+버튼을 누른 뒤 화면 색이 바뀌기까지의 순서는 아래와 같습니다.
+
+1. 이벤트: 사용자가 `.theme-btn` 버튼을 클릭하면 `click` 이벤트가 일어납니다.
+2. 함수: `addEventListener`에 연결해 둔 함수가 `toggleTheme()`을 호출합니다.
+3. 클래스 변화: `toggleTheme` 함수가 `body`에 `dark-mode` 클래스를 붙이거나 떼고, 버튼 글자도 바꿉니다.
+4. 색 변화: CSS의 `body.dark-mode`가 색 변수 값을 바꾸고, 변수를 쓰는 곳의 색이 한꺼번에 바뀝니다.
+
+### 1) 버튼 (index.html, contact.html)
+
+```html
+<button type="button" class="theme-btn">다크모드</button>
+```
+
+- 버튼에 `theme-btn` 클래스를 붙여서 JS에서 이 이름으로 찾습니다.
+- 폼 안에 있는 버튼이 아니어서 `type="button"`으로 그냥 누르는 버튼이라고 적었습니다.
+- `<script src="js/script.js"></script>`는 body 맨 끝, `</body>` 앞에 두었습니다. 버튼이 먼저 만들어진 뒤에 JS가 실행되어야 버튼을 찾을 수 있기 때문입니다.
+
+### 2) 이벤트 연결 (js/script.js)
+
+```js
+const themeBtn = document.querySelector('.theme-btn');
+const body = document.querySelector('body');
+
+themeBtn.addEventListener('click', function () {
+    toggleTheme();
+});
+```
+
+- `document.querySelector('.theme-btn')`으로 다크모드 버튼을 찾아 `themeBtn`에 저장합니다.
+- `document.querySelector('body')`로 클래스를 붙일 body 요소를 찾아 `body`에 저장합니다.
+- `themeBtn.addEventListener('click', ...)`에서 이벤트를 감지하는 요소는 `themeBtn`(다크모드 버튼)이고, 이벤트 종류는 `'click'`입니다.
+- 버튼을 클릭하면 두 번째 값으로 넣은 함수가 실행되고, 그 안에서 `toggleTheme()`을 호출합니다.
+
+### 3) toggleTheme 함수 (js/script.js)
+
+```js
+function toggleTheme() {
+    body.classList.toggle('dark-mode');
+
+    // 버튼에는 누르면 바뀔 모드를 보여 줌
+    if (body.classList.contains('dark-mode')) {
+        themeBtn.textContent = '라이트모드';
+    } else {
+        themeBtn.textContent = '다크모드';
+    }
+}
+```
+
+- `body.classList.toggle('dark-mode')`: body에 `dark-mode` 클래스가 없으면 붙이고, 있으면 뗍니다. 그래서 버튼 하나로 켜고 끌 수 있습니다.
+- `body.classList.contains('dark-mode')`: 지금 body에 `dark-mode`가 붙어 있는지 확인합니다.
+- 붙어 있으면 다크모드인 상태라서 버튼 글자를 `textContent`로 '라이트모드'로 바꾸고, 떨어져 있으면 다시 '다크모드'로 바꿉니다. 버튼에는 누르면 바뀔 모드를 보여 주려고 이렇게 했습니다.
+- JS에서는 색을 직접 바꾸지 않고 클래스만 붙이고 뗍니다. 색은 모두 CSS에서 정합니다.
+
+### 4) 클래스로 색이 바뀌는 원리 (css/style.css)
+
+```css
+:root {
+    --bg: #faf6f1;
+    --card: #ffffff;
+    --text: #3b2a20;
+    --border: #e6d9cc;
+    --primary: #f08a24;
+    --error: #dc2626;
+}
+
+body.dark-mode {
+    --bg: #1f1814;
+    --card: #2b221c;
+    --text: #f3e9df;
+    --border: #45372d;
+    --primary: #f5a04a;
+    --error: #f87171;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+    background: var(--bg);
+    color: var(--text);
+}
+```
+
+- `:root`에 밝은 모드 색을 변수로 정해 두었습니다. `--bg`는 페이지 배경, `--card`는 헤더, 푸터, 체험 카드, 문의 폼, 모달의 바탕, `--text`는 글자, `--border`는 테두리, `--primary`는 귤색, `--error`는 에러 문구 색입니다.
+- `body.dark-mode`는 body에 `dark-mode` 클래스가 붙었을 때만 적용되는 선택자이고, 같은 이름의 변수에 어두운 색을 다시 넣습니다.
+- body와 헤더, 카드, 폼 같은 곳은 색을 직접 쓰지 않고 `var(--bg)`, `var(--text)`, `var(--card)`처럼 변수로 씁니다. 예를 들어 body는 `background: var(--bg);`, `color: var(--text);`이고 헤더는 `background: var(--card);`입니다.
+- 변수는 안쪽 요소로 물려 내려가기 때문에, body에 클래스가 붙으면 body 안의 모든 요소가 어두운 값으로 바뀐 변수를 쓰게 됩니다. 그래서 클래스 하나로 페이지 전체 색이 한 번에 바뀝니다.
+- 버튼을 다시 누르면 `dark-mode`가 떨어져서 `:root`의 밝은 색으로 돌아갑니다.
+- 상태를 저장하지 않아서 새로고침하면 처음 밝은 모드로 돌아갑니다.
+
+## 문항 2. HTML + CSS: 반응형 영역 설명
+
+고른 영역은 메인 페이지의 체험 프로그램 카드(`.card-list`)입니다.
+
+### 1) HTML 구조 (index.html)
+
+```html
+<section id="program" class="program">
+    <div class="inner" data-aos="fade-up">
+        <h2>체험 프로그램</h2>
+        <div class="card-list">
+            <article class="card" data-tilt data-tilt-max="8">
+                <h3>귤 따기</h3>
+                <p>귤밭에 들어가서 직접 귤을 따 봐요.</p>
+                <ul>
+                    <li>시간: 1시간</li>
+                    <li>나이: 누구나</li>
+                    <li>가져가는 것: 딴 귤 1kg</li>
+                </ul>
+            </article>
+            <article class="card" data-tilt data-tilt-max="8">
+                <h3>귤청 만들기</h3>
+                <p>딴 귤로 귤청을 만들어요.</p>
+                <ul>
+                    <li>시간: 1시간 30분</li>
+                    <li>나이: 7살 이상</li>
+                    <li>가져가는 것: 귤청 1병</li>
+                </ul>
+            </article>
+            <article class="card" data-tilt data-tilt-max="8">
+                <h3>귤밭 피크닉</h3>
+                <p>귤나무 아래 돗자리 펴고 쉬어 가요.</p>
+                <ul>
+                    <li>시간: 2시간</li>
+                    <li>나이: 누구나</li>
+                    <li>가져가는 것: 귤 한 봉지</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+```
+
+- `section.program` 안의 `div.inner`가 내용을 가운데 1200px 안에 놓고, 그 안의 `div.card-list`가 카드 3개(`article.card`)를 감쌉니다.
+- 카드 하나는 `h3`(체험 이름), `p`(설명), `ul`(시간, 나이, 가져가는 것)로 되어 있습니다.
+- 화면 너비에 따라 바뀌는 것은 `.card-list`의 칸 수입니다.
+- `data-aos`, `data-tilt` 속성은 라이브러리(섹션 등장, 카드 기울기)용이라 반응형과는 상관없습니다.
+
+### 2) 기본 CSS (PC, 1440px 이상)
+
+```css
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+```
+
+- `display: grid`: `.card-list`를 격자로 만들어서 안의 `article.card`를 칸에 차례대로 넣습니다.
+- `grid-template-columns: repeat(3, 1fr)`: 같은 너비(1fr)의 칸을 3개 만듭니다. 카드 3개가 한 줄에 나란히 놓입니다.
+- `gap: 24px`: 카드 사이 간격입니다. 미디어쿼리에서 바꾸지 않아서 모든 화면에서 같습니다.
+- 1440px 화면에서는 `.inner`가 1200px라서 카드 하나의 너비가 (1200 - 24 - 24) / 3 = 384px입니다.
+
+### 3) 미디어쿼리 (css/style.css)
+
+수업에서 배운 대로 PC 화면을 기본으로 쓰고, 좁은 화면은 `max-width` 미디어쿼리로 덮어썼습니다. 미디어쿼리 안에는 바뀌는 속성만 적었습니다.
+
+```css
+@media (max-width: 1439px) {
+    /* 체험 카드를 2칸으로 */
+    .card-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+```
+
+- 조건 `max-width: 1439px`: 화면 너비가 1439px 이하(태블릿, 노트북)일 때 적용됩니다.
+- `grid-template-columns`를 `repeat(3, 1fr)`에서 `repeat(2, 1fr)`로 바꿉니다. 한 줄에 칸이 2개라서 카드 2개가 윗줄에 놓이고, 세 번째 카드(귤밭 피크닉)는 다음 줄 왼쪽 칸으로 내려갑니다.
+- 768px 화면에서는 `.program`의 양옆 padding 40px씩을 빼면 688px가 남아서, 카드 하나의 너비가 (688 - 24) / 2 = 332px입니다. (스크롤바가 없는 화면 기준)
+
+767px 미디어쿼리 안에는 헤더, 푸터 같은 다른 규칙도 있어서, 체험 프로그램 영역에 걸리는 규칙만 옮겼습니다.
+
+```css
+@media (max-width: 767px) {
+    .program,
+    .photo,
+    .story,
+    .cta {
+        padding: 56px 20px;
+    }
+
+    .program h2,
+    .photo h2,
+    .story h2,
+    .cta h2 {
+        font-size: 26px;
+    }
+
+    /* 체험 카드를 1칸으로 */
+    .card-list {
+        grid-template-columns: 1fr;
+    }
+}
+```
+
+- 조건 `max-width: 767px`: 화면 너비가 767px 이하(휴대폰)일 때 적용됩니다. 이때는 1439px 조건도 같이 맞지만, 767px 미디어쿼리가 CSS 파일에서 더 뒤에 있어서 이쪽 값이 적용됩니다.
+- `.card-list`의 `grid-template-columns`를 `1fr` 한 칸으로 바꿉니다. 카드 3개가 위에서 아래로 하나씩 쌓이고, 카드 너비가 화면 너비에 맞춰집니다. 393px 화면에서는 양옆 padding 20px씩을 빼서 카드 하나의 너비가 393 - 40 = 353px입니다. (스크롤바가 없는 휴대폰 기준)
+- `.program`의 `padding`을 80px 40px에서 56px 20px로 줄여서, 좁은 화면에서 양옆 빈 곳을 줄이고 카드를 더 넓게 보이게 했습니다.
+- `.program h2`(체험 프로그램 제목)의 `font-size`를 32px에서 26px로 줄였습니다.
+
+### 4) 화면 변화 정리
+
+| 화면 너비 | 적용되는 grid-template-columns | 체험 카드 모양 |
+|---|---|---|
+| 1440px 이상 | `repeat(3, 1fr)` (기본) | 한 줄에 3개 |
+| 768px ~ 1439px | `repeat(2, 1fr)` | 윗줄 2개, 아랫줄 1개 |
+| 767px 이하 | `1fr` | 한 줄에 1개씩 세로로 |
