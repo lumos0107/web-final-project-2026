@@ -56,6 +56,12 @@ main {
     flex: 1;
 }
 
+/* 안쪽 상자: 배경은 화면 끝까지 칠하고, 내용은 가운데 1200px 안에 놓음 */
+.inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
 /* 헤더 */
 .header {
     display: grid;
@@ -129,16 +135,19 @@ main {
 
 /* 푸터 */
 .footer {
-    padding: 32px 40px;
+    padding: 40px;
     font-size: 14px;
     background: var(--card);
     border-top: 1px solid var(--border);
 }
 
+/* 항목 세 개를 가로로 놓음 (항목마다 제목 아래 내용) */
 .footer dl {
-    display: grid;
-    grid-template-columns: 80px 1fr;
-    gap: 4px 16px;
+    display: flex;
+}
+
+.footer dl div {
+    margin-right: 80px;
 }
 
 .footer dt {
@@ -146,7 +155,7 @@ main {
 }
 
 .footer p {
-    margin-top: 16px;
+    margin-top: 20px;
     opacity: 0.7;
 }
 
@@ -305,4 +314,159 @@ fieldset.field label {
     background: transparent;
     border: none;
     cursor: pointer;
+}
+
+/* 메인: 히어로 */
+/* 배경을 두 장 겹침: 위는 반투명 검정 막(같은 색 두 개라 한 가지 색으로 보임), 아래는 귤밭 사진 */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 80px 24px;
+    text-align: center;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url("../images/hero.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+.hero h1 {
+    margin-bottom: 16px;
+    font-size: 48px;
+}
+
+.hero p {
+    margin-bottom: 32px;
+    font-size: 20px;
+}
+
+/* 귤색 바탕에는 두 모드 모두 진한 글자 (문의 띠 버튼도 같은 모양) */
+.hero-btn,
+.cta-btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-weight: 700;
+    color: #3b2a20;
+    text-shadow: none;
+    background: var(--primary);
+    border-radius: 8px;
+    transition: opacity 0.2s;
+}
+
+.hero-btn:hover,
+.cta-btn:hover {
+    opacity: 0.85;
+}
+
+/* 메인: 섹션 공통 */
+.program,
+.photo,
+.story {
+    padding: 80px 40px;
+}
+
+/* 섹션 배경을 번갈아 칠함 (프로그램과 이야기는 body 배경색 그대로) */
+.photo {
+    background: var(--card);
+}
+
+.program h2,
+.photo h2 {
+    font-size: 32px;
+    text-align: center;
+}
+
+/* 메인: 체험 프로그램 카드 */
+.program h2 {
+    margin-bottom: 32px;
+}
+
+.card-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.card h3 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.card p {
+    margin-bottom: 16px;
+}
+
+/* 시간, 나이, 가져가는 것을 줄로 나눔 */
+.card li {
+    padding: 8px 0;
+    font-size: 14px;
+    border-top: 1px solid var(--border);
+}
+
+/* 메인: 체험 현장 사진 */
+.photo h2 {
+    margin-bottom: 8px;
+}
+
+.photo p {
+    margin-bottom: 32px;
+    text-align: center;
+    opacity: 0.7;
+}
+
+.photo-list {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+/* 사진 아래 생기는 빈틈을 없앰 */
+.photo-list img {
+    display: block;
+    border-radius: 12px;
+}
+
+/* 메인: 금자삼춘 이야기 (왼쪽 사진, 오른쪽 글) */
+.story .inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.story img {
+    display: block;
+    border-radius: 16px;
+}
+
+.story h2 {
+    margin-bottom: 16px;
+    font-size: 32px;
+}
+
+.story p {
+    font-size: 18px;
+}
+
+/* 메인: 문의 안내 띠 (두 모드 모두 진한 갈색) */
+.cta {
+    padding: 80px 24px;
+    text-align: center;
+    color: #ffffff;
+    background: #3b2a20;
+}
+
+.cta h2 {
+    margin-bottom: 24px;
+    font-size: 32px;
 }
