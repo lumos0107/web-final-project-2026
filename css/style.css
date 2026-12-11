@@ -161,38 +161,33 @@ main {
     opacity: 0.7;
 }
 
-/* 문의하기 페이지 */
+/* 문의하기 페이지 (폼은 왼쪽에 640px, 상자 없이) */
 .contact {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 64px 24px;
+    padding: 64px 40px;
 }
 
 .contact h1 {
-    margin-bottom: 8px;
-    font-size: 32px;
+    margin-bottom: 16px;
+    font-size: 36px;
 }
 
-.contact > p {
-    margin-bottom: 32px;
+.contact .inner > p {
+    margin-bottom: 24px;
     opacity: 0.7;
 }
 
 .contact-form {
-    padding: 32px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 6px;
+    max-width: 640px;
 }
 
 .field {
-    margin-bottom: 20px;
+    margin-bottom: 24px;
 }
 
 .field label,
 .field legend {
     display: block;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-weight: 700;
 }
 
@@ -209,6 +204,15 @@ main {
     border-radius: 4px;
     outline: none;
     transition: border-color 0.2s;
+}
+
+/* 인원 칸은 숫자만 넣으니 좁게 */
+.field input[type="number"] {
+    width: 200px;
+}
+
+.field textarea {
+    height: 160px;
 }
 
 /* outline을 없앤 대신 테두리 색으로 커서 위치를 보여 줌 */
@@ -231,7 +235,7 @@ fieldset.field {
 
 fieldset.field label {
     display: inline;
-    margin-right: 16px;
+    margin-right: 24px;
     font-weight: 400;
 }
 
@@ -254,9 +258,7 @@ fieldset.field label {
 
 /* 귤색 바탕에는 두 모드 모두 진한 글자 */
 .submit-btn {
-    width: 100%;
-    margin-top: 8px;
-    padding: 14px;
+    padding: 10px 22px;
     font-family: inherit;
     font-size: 16px;
     font-weight: 700;
@@ -292,9 +294,8 @@ fieldset.field label {
 }
 
 .modal-box {
-    position: relative;
     width: 90%;
-    max-width: 480px;
+    max-width: 420px;
     padding: 32px;
     text-align: center;
     background: var(--card);
@@ -302,20 +303,29 @@ fieldset.field label {
 }
 
 .modal-box h2 {
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     font-size: 22px;
 }
 
+.modal-box p {
+    margin-bottom: 16px;
+}
+
+/* 닫기 버튼: 글 아래 가운데, 테두리만 있는 버튼 */
 .close {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    font-size: 20px;
-    line-height: 1;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 15px;
     color: var(--text);
     background: transparent;
-    border: none;
+    border: 1px solid var(--text);
+    border-radius: 4px;
     cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+.close:hover {
+    opacity: 0.7;
 }
 
 /* 메인: 히어로 (글은 가운데) */
@@ -596,10 +606,6 @@ fieldset.field label {
     }
 
     .contact h1 {
-        font-size: 26px;
-    }
-
-    .contact-form {
-        padding: 24px 20px;
+        font-size: 28px;
     }
 }
