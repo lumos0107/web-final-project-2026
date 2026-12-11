@@ -408,16 +408,10 @@ fieldset.field label {
 }
 
 .card {
-    padding: 16px 16px 20px;
+    padding: 24px;
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 6px;
-}
-
-.card img {
-    display: block;
-    margin-bottom: 16px;
-    border-radius: 4px;
 }
 
 .card h3 {
