@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>금자삼춘네 귤밭</title>
     <meta name="description" content="제주 서귀포 금자삼춘네 귤밭 체험 소개">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightbox2@2.12.0/dist/css/lightbox.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -39,10 +42,10 @@
 
         <!-- 체험 프로그램 -->
         <section id="program" class="program">
-            <div class="inner">
+            <div class="inner" data-aos="fade-up">
                 <h2>체험 프로그램</h2>
                 <div class="card-list">
-                    <article class="card">
+                    <article class="card" data-tilt data-tilt-max="8">
                         <h3>귤 따기</h3>
                         <p>귤밭에 들어가서 직접 귤을 따 봐요.</p>
                         <ul>
@@ -51,7 +54,7 @@
                             <li>가져가는 것: 딴 귤 1kg</li>
                         </ul>
                     </article>
-                    <article class="card">
+                    <article class="card" data-tilt data-tilt-max="8">
                         <h3>귤청 만들기</h3>
                         <p>딴 귤로 귤청을 만들어요.</p>
                         <ul>
@@ -60,7 +63,7 @@
                             <li>가져가는 것: 귤청 1병</li>
                         </ul>
                     </article>
-                    <article class="card">
+                    <article class="card" data-tilt data-tilt-max="8">
                         <h3>귤밭 피크닉</h3>
                         <p>귤나무 아래 돗자리 펴고 쉬어 가요.</p>
                         <ul>
@@ -73,24 +76,37 @@
             </div>
         </section>
 
-        <!-- 체험 현장 사진 (슬라이더는 나중에) -->
+        <!-- 체험 현장 사진 -->
         <section id="photo" class="photo">
-            <div class="inner">
+            <div class="inner" data-aos="fade-up">
                 <h2>체험 현장 사진</h2>
                 <p>체험 현장 모습이에요.</p>
-                <div class="photo-list">
-                    <img src="images/photo1.jpg" alt="귤을 따는 손">
-                    <img src="images/photo2.jpg" alt="바구니에 가득 담긴 귤">
-                    <img src="images/photo3.jpg" alt="유리병에 담긴 귤청">
-                    <img src="images/photo4.jpg" alt="귤나무 아래 깔린 돗자리">
-                    <img src="images/photo5.jpg" alt="귤 바구니와 모자가 놓인 돗자리">
+                <div class="swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <a href="images/photo1.jpg" data-lightbox="photo" data-title="귤을 따는 손"><img src="images/photo1.jpg" alt="귤을 따는 손"></a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="images/photo2.jpg" data-lightbox="photo" data-title="바구니에 가득 담긴 귤"><img src="images/photo2.jpg" alt="바구니에 가득 담긴 귤"></a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="images/photo3.jpg" data-lightbox="photo" data-title="유리병에 담긴 귤청"><img src="images/photo3.jpg" alt="유리병에 담긴 귤청"></a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="images/photo4.jpg" data-lightbox="photo" data-title="귤나무 아래 깔린 돗자리"><img src="images/photo4.jpg" alt="귤나무 아래 깔린 돗자리"></a>
+                        </div>
+                        <div class="swiper-slide">
+                            <a href="images/photo5.jpg" data-lightbox="photo" data-title="귤 바구니와 모자가 놓인 돗자리"><img src="images/photo5.jpg" alt="귤 바구니와 모자가 놓인 돗자리"></a>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
                 </div>
             </div>
         </section>
 
         <!-- 금자삼춘 이야기 -->
         <section id="story" class="story">
-            <div class="inner">
+            <div class="inner" data-aos="fade-up">
                 <img src="images/story.jpg" alt="귤이 달린 귤나무">
                 <div class="story-text">
                     <h2>금자삼춘 이야기</h2>
@@ -126,7 +142,12 @@
         </div>
     </footer>
 
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lightbox2@2.12.0/dist/js/lightbox-plus-jquery.min.js"></script>
     <script src="js/script.js"></script>
+    <script src="js/index.js"></script>
 
 </body>
 

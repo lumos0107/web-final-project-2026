@@ -424,16 +424,25 @@ fieldset.field label {
     opacity: 0.7;
 }
 
-.photo-list {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
+/* 사진 슬라이더: 점 표시가 사진 아래에 오도록 아래 여백을 둠 */
+.photo .swiper {
+    max-width: 960px;
+    padding-bottom: 40px;
 }
 
 /* 사진 아래 생기는 빈틈을 없앰 */
-.photo-list img {
+.swiper-slide img {
     display: block;
     border-radius: 12px;
+}
+
+/* 점 색: 두 모드 모두 보이게 글자색, 지금 보는 사진은 귤색 */
+.swiper-pagination-bullet {
+    background: var(--text);
+}
+
+.swiper-pagination-bullet-active {
+    background: var(--primary);
 }
 
 /* 메인: 금자삼춘 이야기 (왼쪽 사진, 오른쪽 글) */
@@ -545,11 +554,6 @@ fieldset.field label {
 
     /* 체험 카드를 1칸으로 */
     .card-list {
-        grid-template-columns: 1fr;
-    }
-
-    /* 현장 사진을 1칸으로 */
-    .photo-list {
         grid-template-columns: 1fr;
     }
 
