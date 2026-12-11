@@ -149,3 +149,160 @@ main {
     margin-top: 16px;
     opacity: 0.7;
 }
+
+/* 문의하기 페이지 */
+.contact {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 64px 24px;
+}
+
+.contact h1 {
+    margin-bottom: 8px;
+    font-size: 32px;
+}
+
+.contact > p {
+    margin-bottom: 32px;
+    opacity: 0.7;
+}
+
+.contact-form {
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label,
+.field legend {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+/* outline을 없앤 대신 테두리 색으로 커서 위치를 보여 줌 */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--text);
+}
+
+/* 희망 시간: 라디오와 글자를 한 줄로 */
+fieldset.field {
+    border: none;
+}
+
+.field input[type="radio"] {
+    width: auto;
+    margin-right: 4px;
+    accent-color: var(--primary);
+}
+
+fieldset.field label {
+    display: inline;
+    margin-right: 16px;
+    font-weight: 400;
+}
+
+/* 에러 문구는 평소에 숨기고 .error가 붙으면 보여 줌 */
+.msg {
+    display: none;
+    margin-top: 6px;
+    font-size: 14px;
+    color: var(--error);
+}
+
+.error input,
+.error textarea {
+    border-color: var(--error);
+}
+
+.error .msg {
+    display: block;
+}
+
+/* 귤색 바탕에는 두 모드 모두 진한 글자 */
+.submit-btn {
+    width: 100%;
+    margin-top: 8px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    color: #3b2a20;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.submit-btn:hover {
+    opacity: 0.85;
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* 성공 모달: 평소에는 숨기고 .open이 붙으면 보여 줌 */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.6);
+}
+
+.modal.open {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    width: 90%;
+    max-width: 480px;
+    padding: 32px;
+    text-align: center;
+    background: var(--card);
+    border-radius: 16px;
+}
+
+.modal-box h2 {
+    margin-bottom: 8px;
+    font-size: 22px;
+}
+
+.close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
