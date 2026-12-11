@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+/* 리셋 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* 색 변수 (밝은 모드) */
+:root {
+    --bg: #faf6f1;
+    --card: #ffffff;
+    --text: #3b2a20;
+    --border: #e6d9cc;
+    --primary: #f08a24;
+    --error: #dc2626;
+}
+
+/* 다크모드: 변수 값만 바꿈 */
+body.dark-mode {
+    --bg: #1f1814;
+    --card: #2b221c;
+    --text: #f3e9df;
+    --border: #45372d;
+    --primary: #f5a04a;
+    --error: #f87171;
+}
+
+/* 공통 */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: 'Noto Sans KR', sans-serif;
+    line-height: 1.6;
+    word-break: keep-all;
+    background: var(--bg);
+    color: var(--text);
+}
+
+main {
+    flex: 1;
+}
+
+/* 헤더 */
+.header {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas: "logo gnb right";
+    align-items: center;
+    padding: 16px 40px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    grid-area: logo;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.gnb {
+    grid-area: gnb;
+}
+
+.header-right {
+    grid-area: right;
+}
+
+.gnb ul {
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 24px;
+}
+
+.gnb li {
+    margin-left: 24px;
+}
+
+.gnb a {
+    display: block;
+    padding: 8px 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.gnb a:hover {
+    border-bottom-color: var(--primary);
+}
+
+/* 버튼은 글꼴과 글자색을 물려받지 않아서 직접 맞춤 */
+.theme-btn,
+.menu-btn {
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.theme-btn:hover,
+.menu-btn:hover {
+    border-color: var(--primary);
+}
+
+/* 햄버거 버튼은 PC에서 숨김 */
+.menu-btn {
+    display: none;
+    margin-left: 8px;
+}
+
+/* 푸터 */
+.footer {
+    padding: 32px 40px;
+    font-size: 14px;
+    background: var(--card);
+    border-top: 1px solid var(--border);
+}
+
+.footer dl {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 4px 16px;
+}
+
+.footer dt {
+    font-weight: 700;
+}
+
+.footer p {
+    margin-top: 16px;
+    opacity: 0.7;
+}
