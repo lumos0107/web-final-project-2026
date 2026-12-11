@@ -470,3 +470,119 @@ fieldset.field label {
     margin-bottom: 24px;
     font-size: 32px;
 }
+
+/* 반응형: 태블릿·노트북 (1439px 이하) */
+@media (max-width: 1439px) {
+    /* 체험 카드를 2칸으로 */
+    .card-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 반응형: 휴대폰 (767px 이하) */
+@media (max-width: 767px) {
+    /* 헤더: 윗줄은 로고와 버튼, 아랫줄은 메뉴 */
+    .header {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "logo right"
+            "gnb gnb";
+        padding: 12px 20px;
+    }
+
+    /* 메뉴는 평소에 숨기고 .open이 붙으면 보여 줌 */
+    .gnb {
+        display: none;
+    }
+
+    .gnb.open {
+        display: block;
+    }
+
+    /* 메뉴를 세로로 한 줄씩 */
+    .gnb ul {
+        display: block;
+        margin-top: 12px;
+        margin-right: 0;
+        border-top: 1px solid var(--border);
+    }
+
+    .gnb li {
+        margin-left: 0;
+    }
+
+    .gnb a {
+        padding: 12px 4px;
+    }
+
+    /* 햄버거 버튼 보이기 */
+    .menu-btn {
+        display: inline-block;
+    }
+
+    /* 메인: 글자와 여백 줄이기 */
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .program,
+    .photo,
+    .story,
+    .cta {
+        padding: 56px 20px;
+    }
+
+    .program h2,
+    .photo h2,
+    .story h2,
+    .cta h2 {
+        font-size: 26px;
+    }
+
+    /* 체험 카드를 1칸으로 */
+    .card-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* 현장 사진을 1칸으로 */
+    .photo-list {
+        grid-template-columns: 1fr;
+    }
+
+    /* 이야기: 사진 위, 글 아래 */
+    .story .inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    /* 푸터: 세 칸을 세로로 */
+    .footer {
+        padding: 32px 20px;
+    }
+
+    .footer dl {
+        display: block;
+    }
+
+    .footer dl div {
+        margin-right: 0;
+        margin-bottom: 12px;
+    }
+
+    /* 문의하기 페이지: 글자와 여백 줄이기 */
+    .contact {
+        padding: 40px 20px;
+    }
+
+    .contact h1 {
+        font-size: 26px;
+    }
+
+    .contact-form {
+        padding: 24px 20px;
+    }
+}
