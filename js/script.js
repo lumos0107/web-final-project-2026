@@ -2,7 +2,8 @@
 const themeBtn = document.querySelector('.theme-btn');
 const body = document.querySelector('body');
 
-themeBtn.addEventListener('click', function () {
+// body에 dark-mode 클래스를 붙였다 뗐다 함
+function toggleTheme() {
     body.classList.toggle('dark-mode');
 
     // 버튼에는 누르면 바뀔 모드를 보여 줌
@@ -11,6 +12,10 @@ themeBtn.addEventListener('click', function () {
     } else {
         themeBtn.textContent = '다크모드';
     }
+}
+
+themeBtn.addEventListener('click', function () {
+    toggleTheme();
 });
 
 // 햄버거 메뉴
