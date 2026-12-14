@@ -48,6 +48,7 @@ body {
     flex-direction: column;
     min-height: 100vh;
     font-family: 'Noto Sans KR', sans-serif;
+    font-size: 18px;
     line-height: 1.6;
     word-break: keep-all;
     background: var(--bg);
@@ -169,7 +170,7 @@ main {
 .menu-btn {
     padding: 8px 14px;
     font-family: inherit;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--text);
     background: transparent;
     border: 1px solid var(--border);
@@ -192,7 +193,7 @@ main {
 /* 푸터 */
 .footer {
     padding: 40px;
-    font-size: 14px;
+    font-size: 15px;
     border-top: 1px solid var(--border);
 }
 
@@ -271,7 +272,7 @@ main {
     width: 100%;
     padding: 12px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 18px;
     color: var(--text);
     background: var(--bg);
     border: 1px solid var(--border);
@@ -317,7 +318,7 @@ fieldset.field label {
 .msg {
     display: none;
     margin-top: 6px;
-    font-size: 14px;
+    font-size: 15px;
     color: var(--error);
 }
 
@@ -334,7 +335,7 @@ fieldset.field label {
 .submit-btn {
     padding: 10px 22px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 700;
     color: #2b2b28;
     background: var(--primary);
@@ -389,7 +390,7 @@ fieldset.field label {
 .close {
     padding: 10px 22px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 17px;
     color: var(--text);
     background: transparent;
     border: 1px solid var(--text);
@@ -433,7 +434,7 @@ fieldset.field label {
 
 .hero-label {
     margin-bottom: 16px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
 }
 
@@ -450,7 +451,7 @@ fieldset.field label {
 
 .hero-text p {
     margin-bottom: 24px;
-    font-size: 17px;
+    font-size: 19px;
     opacity: 0.9;
 }
 
@@ -459,7 +460,7 @@ fieldset.field label {
     display: inline-block;
     margin-bottom: 20px;
     padding: 8px 14px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: #1d2318;
     background: #faf8f3;
@@ -539,14 +540,14 @@ main h2 {
 
 .story p {
     margin-bottom: 12px;
-    font-size: 17px;
+    font-size: 19px;
 }
 
 /* 삼춘 말은 명조로 크게 */
 .story .quote {
     margin-bottom: 20px;
     font-family: 'Noto Serif KR', serif;
-    font-size: 22px;
+    font-size: 24px;
 }
 
 /* 기르는 귤, 체험하는 달, 위치: 이름은 왼쪽, 내용은 오른쪽 */
@@ -600,7 +601,7 @@ main h2 {
 }
 
 .card li {
-    font-size: 15px;
+    font-size: 17px;
 }
 
 /* 메인: 귤밭 피크닉 (초록 상자 안에 왼쪽 글, 오른쪽 사진) */
@@ -665,21 +666,21 @@ main h2 {
 
 .season caption {
     margin-bottom: 12px;
-    font-size: 14px;
+    font-size: 15px;
     text-align: left;
     opacity: 0.7;
 }
 
 /* 달 이름 */
 .season th {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
 }
 
 /* 체험 이름 칸 */
 .season .name {
     width: 120px;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     text-align: left;
 }
@@ -739,12 +740,12 @@ main h2 {
 .review-text {
     margin-bottom: 16px;
     font-family: 'Noto Serif KR', serif;
-    font-size: 18px;
+    font-size: 20px;
     line-height: 1.7;
 }
 
 .review-who {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     opacity: 0.7;
 }
@@ -772,7 +773,7 @@ main h2 {
     width: 100%;
     padding: 20px 0;
     font-family: inherit;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--text);
     text-align: left;
@@ -789,7 +790,7 @@ main h2 {
 .faq-q::after {
     content: "+";
     margin-left: 16px;
-    font-size: 24px;
+    font-size: 26px;
     font-weight: 400;
 }
 
@@ -829,7 +830,7 @@ main h2 {
 }
 
 .cta p {
-    font-size: 17px;
+    font-size: 19px;
 }
 
 /* 귤색 상자 위 버튼은 진한 바탕에 흰 글자, 글자는 한 줄로 */
@@ -843,9 +844,9 @@ main h2 {
 
 /* 반응형: 태블릿·노트북 (1439px 이하) */
 @media (max-width: 1439px) {
-    /* 로고가 커서 메뉴 자리가 좁으니 메뉴 사이를 조금 좁힘 */
+    /* 로고와 글자가 커서 메뉴 자리가 좁으니 메뉴 사이를 조금 좁힘 */
     .gnb li {
-        margin: 0 12px;
+        margin: 0 10px;
     }
 
     /* 히어로 제목을 조금 작게 */
@@ -969,13 +970,13 @@ main h2 {
     }
 
     .hero-text p {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     /* 버튼 두 개가 한 줄에 들어가게 조금 작게 */
     .hero-btn {
         padding: 10px 16px;
-        font-size: 15px;
+        font-size: 17px;
     }
 
     .story,
@@ -1010,7 +1011,7 @@ main h2 {
     }
 
     .story .quote {
-        font-size: 19px;
+        font-size: 21px;
     }
 
     /* 체험 카드를 1칸으로 */
@@ -1045,7 +1046,7 @@ main h2 {
     }
 
     .season th {
-        font-size: 11px;
+        font-size: 12px;
     }
 
     .season th span {
@@ -1054,7 +1055,7 @@ main h2 {
 
     .season .name {
         width: 64px;
-        font-size: 12px;
+        font-size: 13px;
     }
 
     .season td {
@@ -1074,7 +1075,7 @@ main h2 {
     }
 
     .faq-q {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     /* 문의 안내: 글 아래에 버튼 */
@@ -1088,7 +1089,7 @@ main h2 {
     }
 
     .cta p {
-        font-size: 16px;
+        font-size: 18px;
     }
 
     .cta-btn {
