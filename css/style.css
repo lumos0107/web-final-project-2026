@@ -72,17 +72,16 @@ main {
     margin: 0 auto;
 }
 
-/* 헤더 */
+/* 헤더: 띠는 화면 끝까지, 안쪽 내용은 섹션처럼 가운데 1200px (.inner) */
 .header {
+    padding: 20px 40px;
+}
+
+.header .inner {
     display: grid;
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "logo gnb right";
     align-items: center;
-    /* 내용 1200px + 양옆 여백 40px: 아래 섹션 글과 왼쪽 줄이 맞음 */
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 20px 40px;
 }
 
 .logo {
@@ -116,13 +115,14 @@ main {
     border-radius: 6px 0;
 }
 
-/* 메인 헤더: 히어로 사진 위에 겹치고 글자는 흰색 */
+/* 메인 헤더: 히어로 사진 위에 겹치고 어두운 반투명 띠 위에 흰 글자 */
 .header.on-hero {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
     color: #ffffff;
+    background: rgba(0, 0, 0, 0.4);
 }
 
 .on-hero .theme-btn,
@@ -892,11 +892,14 @@ main h2 {
 @media (max-width: 767px) {
     /* 헤더: 윗줄은 로고와 버튼, 아랫줄은 메뉴 */
     .header {
+        padding: 12px 20px;
+    }
+
+    .header .inner {
         grid-template-columns: 1fr auto;
         grid-template-areas:
             "logo right"
             "gnb gnb";
-        padding: 12px 20px;
     }
 
     /* 메뉴는 평소에 숨기고 .open이 붙으면 보여 줌 */
@@ -946,6 +949,7 @@ main h2 {
     .header.on-hero {
         position: static;
         color: var(--text);
+        background: none;
     }
 
     .on-hero .theme-btn,
