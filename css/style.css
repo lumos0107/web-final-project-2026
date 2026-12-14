@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&family=Noto+Serif+KR:wght@500&family=Gaegu:wght@700&display=swap');
 
 /* 리셋 */
 * {
@@ -22,23 +22,23 @@ img {
 
 /* 색 변수 (밝은 모드) */
 :root {
-    --bg: #ffffff;
-    --card: #f5f6f1;
-    --text: #2b2b28;
-    --border: #dedcd3;
-    --primary: #ef7d16;
-    --green: #3c6e3f;
+    --bg: #faf8f3;
+    --card: #ffffff;
+    --text: #1d2318;
+    --border: #e6e1d6;
+    --primary: #ee6a1e;
+    --green: #24452f;
     --error: #d32f2f;
 }
 
 /* 다크모드: 변수 값만 바꿈 */
 body.dark-mode {
-    --bg: #1a1c19;
+    --bg: #1a1c17;
     --card: #242822;
     --text: #ecebe6;
     --border: #3c4139;
-    --primary: #f39c4b;
-    --green: #34573a;
+    --primary: #f2884a;
+    --green: #2e4a36;
     --error: #f87171;
 }
 
@@ -52,6 +52,14 @@ body {
     word-break: keep-all;
     background: var(--bg);
     color: var(--text);
+}
+
+/* 로고와 제목은 손글씨 느낌 글꼴 (본문보다 작아 보여서 크기를 조금 키움) */
+.logo,
+h1,
+h2,
+h3 {
+    font-family: 'Gaegu', sans-serif;
 }
 
 main {
@@ -70,15 +78,62 @@ main {
     grid-template-columns: auto 1fr auto;
     grid-template-areas: "logo gnb right";
     align-items: center;
-    padding: 16px 40px;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+    /* 내용 1200px + 양옆 여백 40px: 아래 섹션 글과 왼쪽 줄이 맞음 */
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 40px;
 }
 
 .logo {
     grid-area: logo;
-    font-size: 22px;
+    position: relative;
+    padding-left: 30px;
+    font-size: 33px;
     font-weight: 700;
+}
+
+/* 로고 앞 귤 모양: 귤색 동그라미 위에 초록 잎 */
+.logo::before {
+    content: "";
+    position: absolute;
+    top: 14px;
+    left: 0;
+    width: 20px;
+    height: 20px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.logo::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 9px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 6px 0;
+}
+
+/* 메인 헤더: 히어로 사진 위에 겹치고 글자는 흰색 */
+.header.on-hero {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    color: #ffffff;
+}
+
+.on-hero .theme-btn,
+.on-hero .menu-btn {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.on-hero .theme-btn:hover,
+.on-hero .menu-btn:hover {
+    border-color: var(--primary);
 }
 
 .gnb {
@@ -91,12 +146,11 @@ main {
 
 .gnb ul {
     display: flex;
-    justify-content: flex-end;
-    margin-right: 24px;
+    justify-content: center;
 }
 
 .gnb li {
-    margin-left: 24px;
+    margin: 0 16px;
 }
 
 .gnb a {
@@ -139,7 +193,6 @@ main {
 .footer {
     padding: 40px;
     font-size: 14px;
-    background: var(--card);
     border-top: 1px solid var(--border);
 }
 
@@ -161,23 +214,44 @@ main {
     opacity: 0.7;
 }
 
-/* 문의하기 페이지 (폼은 왼쪽에 640px, 상자 없이) */
+/* 문의하기 페이지 (폼은 왼쪽에 640px, 상자 없이, 오른쪽은 사진) */
 .contact {
     padding: 64px 40px;
 }
 
+.contact .inner {
+    display: grid;
+    grid-template-columns: 640px 1fr;
+    grid-template-areas:
+        "title photo"
+        "text photo"
+        "form photo";
+    column-gap: 80px;
+}
+
 .contact h1 {
+    grid-area: title;
     margin-bottom: 16px;
-    font-size: 36px;
+    font-size: 54px;
 }
 
 .contact .inner > p {
+    grid-area: text;
     margin-bottom: 24px;
     opacity: 0.7;
 }
 
 .contact-form {
-    max-width: 640px;
+    grid-area: form;
+}
+
+/* 사진은 왼쪽 칸 높이만큼 늘리고, 넘치는 부분은 잘라 냄 */
+.contact-photo {
+    grid-area: photo;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
 }
 
 .field {
@@ -304,7 +378,7 @@ fieldset.field label {
 
 .modal-box h2 {
     margin-bottom: 12px;
-    font-size: 22px;
+    font-size: 33px;
 }
 
 .modal-box p {
@@ -328,41 +402,79 @@ fieldset.field label {
     opacity: 0.7;
 }
 
-/* 메인: 히어로 (글은 가운데) */
-/* 배경을 두 장 겹침: 위는 반투명 검정 막(같은 색 두 개라 한 가지 색으로 보임), 아래는 귤밭 사진 */
+/* 메인: 히어로 (사진이 화면 가득, 글은 사진 위 아래쪽) */
+/* 위(헤더 자리)와 아래(글 자리)는 어둡게, 가운데는 밝게 막을 씌움 */
 .hero {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 75vh;
-    padding: 80px 24px;
-    text-align: center;
+    align-items: flex-end;
+    min-height: 100vh;
+    padding: 140px 40px 72px;
     color: #ffffff;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url("../images/hero.jpg");
+    background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.6)), url("../images/hero.jpg");
     background-position: center;
     background-size: cover;
 }
 
-.hero h1 {
+.hero .inner {
+    width: 100%;
+}
+
+/* 제목은 왼쪽, 소개 글은 오른쪽. 자리가 모자라면 소개 글이 아래로 내려감 */
+.hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.hero-title {
+    margin-right: 40px;
+}
+
+.hero-label {
     margin-bottom: 16px;
-    font-size: 48px;
+    font-size: 15px;
+    font-weight: 700;
 }
 
-.hero p {
-    margin-bottom: 32px;
-    font-size: 20px;
+.hero h1 {
+    font-size: 120px;
+    font-weight: 700;
+    line-height: 1.1;
 }
 
-/* 버튼 공통 (문의 띠 버튼은 아래에서 색만 바꿈) */
+.hero-text {
+    max-width: 400px;
+    margin-top: 24px;
+}
+
+.hero-text p {
+    margin-bottom: 24px;
+    font-size: 17px;
+    opacity: 0.9;
+}
+
+/* 제목 위에 붙는 작은 안내 (사진 위라 두 모드 모두 밝은 바탕) */
+.badge {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1d2318;
+    background: #faf8f3;
+    border-radius: 4px;
+}
+
+/* 버튼 공통: 귤색 바탕에는 두 모드 모두 진한 글자 */
 .hero-btn,
 .cta-btn {
     display: inline-block;
-    padding: 12px 28px;
+    padding: 12px 24px;
     font-weight: 700;
-    color: #2b2b28;
-    text-shadow: none;
+    color: #1d2318;
     background: var(--primary);
+    border: 1px solid var(--primary);
     border-radius: 4px;
     transition: opacity 0.2s;
 }
@@ -372,35 +484,93 @@ fieldset.field label {
     opacity: 0.85;
 }
 
+/* 테두리만 있는 버튼 (사진 위라 흰색) */
+.hero-btn.line {
+    margin-left: 8px;
+    color: #ffffff;
+    background: transparent;
+    border-color: #ffffff;
+}
+
 /* 메인: 섹션 공통 */
+.story,
 .program,
-.photo,
-.story {
-    padding: 80px 40px;
+.picnic,
+.season,
+.review,
+.faq {
+    padding: 60px 40px;
 }
 
-/* 섹션 배경을 번갈아 칠함 (프로그램과 이야기는 body 배경색 그대로) */
-.photo {
-    background: var(--card);
-}
-
-/* 섹션 제목: 가운데 */
-.program h2,
-.photo h2 {
-    margin-bottom: 8px;
-    font-size: 32px;
-    text-align: center;
+/* 섹션 제목 */
+main h2 {
+    margin-bottom: 12px;
+    font-size: 60px;
+    font-weight: 700;
+    line-height: 1.25;
 }
 
 /* 제목 아래 안내 문구 */
 .desc {
-    margin-bottom: 32px;
-    text-align: center;
+    margin-bottom: 40px;
     opacity: 0.8;
 }
 
-/* 메인: 체험 프로그램 카드 */
+/* 메인: 금자삼춘 이야기 (왼쪽 사진, 오른쪽 글) */
+.story {
+    padding-top: 120px;
+}
 
+.story .inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.story img {
+    display: block;
+    border-radius: 12px;
+}
+
+.story h2 {
+    margin-bottom: 20px;
+}
+
+.story p {
+    margin-bottom: 12px;
+    font-size: 17px;
+}
+
+/* 삼춘 말은 명조로 크게 */
+.story .quote {
+    margin-bottom: 20px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 22px;
+}
+
+/* 기르는 귤, 체험하는 달, 위치: 이름은 왼쪽, 내용은 오른쪽 */
+.story dl {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.story dl div {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.story dt {
+    width: 110px;
+    opacity: 0.7;
+}
+
+.story dd {
+    font-weight: 700;
+}
+
+/* 메인: 체험 프로그램 카드 */
 .card-list {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -409,14 +579,14 @@ fieldset.field label {
 
 .card {
     padding: 24px;
-    background: var(--bg);
+    background: var(--card);
     border: 1px solid var(--border);
     border-radius: 6px;
 }
 
 .card h3 {
     margin-bottom: 8px;
-    font-size: 22px;
+    font-size: 33px;
 }
 
 .card p {
@@ -433,7 +603,102 @@ fieldset.field label {
     font-size: 15px;
 }
 
+/* 메인: 귤밭 피크닉 (초록 상자 안에 왼쪽 글, 오른쪽 사진) */
+/* 초록 바탕이라 두 모드 모두 밝은 글자 */
+.picnic .inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    color: #f4efe4;
+    background: var(--green);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.picnic-text {
+    padding: 64px;
+}
+
+.picnic h2 {
+    margin-bottom: 20px;
+    font-size: 54px;
+}
+
+.picnic p {
+    margin-bottom: 24px;
+    opacity: 0.85;
+}
+
+/* 준비물 네 개를 두 칸씩 */
+.picnic ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.picnic li {
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+}
+
+.picnic-photo {
+    min-height: 400px;
+    background-image: url("../images/photo4.jpg");
+    background-position: center;
+    background-size: cover;
+}
+
+/* 메인: 시즌 캘린더 (흰 상자 안에 표, 체험하는 달은 귤색 칸) */
+.season-box {
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* 칸 너비를 똑같이: 첫 줄 너비대로 나눔 (체험 이름 칸 120px, 나머지 열두 칸은 같은 너비) */
+.season table {
+    width: 100%;
+    table-layout: fixed;
+    border-spacing: 4px;
+}
+
+.season caption {
+    margin-bottom: 12px;
+    font-size: 14px;
+    text-align: left;
+    opacity: 0.7;
+}
+
+/* 달 이름 */
+.season th {
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* 체험 이름 칸 */
+.season .name {
+    width: 120px;
+    font-size: 15px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.season td {
+    height: 30px;
+    background: var(--border);
+    border-radius: 6px;
+}
+
+.season td.on {
+    background: var(--primary);
+}
+
 /* 메인: 체험 현장 사진 */
+.photo {
+    padding: 80px 40px;
+}
+
 /* 사진 슬라이더: 점 표시가 사진 아래에 오도록 아래 여백을 둠 */
 .photo .swiper {
     max-width: 960px;
@@ -455,56 +720,171 @@ fieldset.field label {
     background: var(--primary);
 }
 
-/* 메인: 금자삼춘 이야기 (왼쪽 사진, 오른쪽 글) */
-.story .inner {
+/* 메인: 후기 (체험 카드와 다르게 상자 없이 위에 귤색 줄, 글은 명조) */
+.review h2 {
+    margin-bottom: 40px;
+}
+
+.review-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
 }
 
-.story img {
-    display: block;
-    border-radius: 6px;
+.review-list li {
+    padding-top: 20px;
+    border-top: 2px solid var(--primary);
 }
 
-.story h2 {
+.review-text {
     margin-bottom: 16px;
-    font-size: 32px;
+    font-family: 'Noto Serif KR', serif;
+    font-size: 18px;
+    line-height: 1.7;
 }
 
-.story p {
-    margin-bottom: 12px;
-    font-size: 17px;
+.review-who {
+    font-size: 14px;
+    font-weight: 700;
+    opacity: 0.7;
 }
 
-/* 메인: 문의 안내 띠 (초록 바탕, 글과 버튼은 가운데) */
+/* 메인: 자주 묻는 질문 (왼쪽 제목, 오른쪽 질문 목록) */
+.faq .inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+}
+
+.faq-list {
+    border-bottom: 1px solid var(--border);
+}
+
+.faq-list li {
+    border-top: 1px solid var(--border);
+}
+
+/* 질문 버튼: 글자는 왼쪽, +는 오른쪽 */
+.faq-q {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    text-align: left;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.faq-q:hover {
+    color: var(--primary);
+}
+
+.faq-q::after {
+    content: "+";
+    margin-left: 16px;
+    font-size: 24px;
+    font-weight: 400;
+}
+
+/* 펼쳐진 질문은 -로 바꿈 */
+.faq-q.open::after {
+    content: "-";
+}
+
+/* 답은 평소에 숨기고, 질문에 .open이 붙으면 바로 뒤의 답을 보여 줌 */
+.faq-a {
+    display: none;
+    padding-bottom: 20px;
+    opacity: 0.8;
+}
+
+.faq-q.open + .faq-a {
+    display: block;
+}
+
+/* 메인: 문의 안내 (귤색 상자, 왼쪽 글, 오른쪽 버튼) */
 .cta {
-    padding: 80px 24px;
-    text-align: center;
-    color: #ffffff;
-    background: var(--green);
+    padding: 60px 40px 120px;
+}
+
+.cta .inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 64px;
+    color: #1d2318;
+    background: var(--primary);
+    border-radius: 12px;
 }
 
 .cta h2 {
-    margin-bottom: 8px;
-    font-size: 32px;
+    font-size: 72px;
 }
 
 .cta p {
-    margin-bottom: 24px;
+    font-size: 17px;
 }
 
-/* 초록 바탕 위 버튼은 흰 바탕 */
+/* 귤색 상자 위 버튼은 진한 바탕에 흰 글자, 글자는 한 줄로 */
 .cta-btn {
-    background: #ffffff;
+    margin-left: 24px;
+    white-space: nowrap;
+    color: #ffffff;
+    background: #1d2318;
+    border-color: #1d2318;
 }
 
 /* 반응형: 태블릿·노트북 (1439px 이하) */
 @media (max-width: 1439px) {
+    /* 로고가 커서 메뉴 자리가 좁으니 메뉴 사이를 조금 좁힘 */
+    .gnb li {
+        margin: 0 12px;
+    }
+
+    /* 히어로 제목을 조금 작게 */
+    .hero h1 {
+        font-size: 96px;
+    }
+
     /* 체험 카드를 2칸으로 */
     .card-list {
         grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 피크닉: 글 칸이 좁아지니 안쪽 여백과 제목 줄이기 */
+    .picnic-text {
+        padding: 40px;
+    }
+
+    .picnic h2 {
+        font-size: 45px;
+    }
+
+    /* 후기 사이 간격 줄이기 */
+    .review-list {
+        gap: 24px;
+    }
+
+    /* 문의 안내: 안쪽 여백과 제목 줄이기 */
+    .cta .inner {
+        padding: 48px;
+    }
+
+    .cta h2 {
+        font-size: 60px;
+    }
+
+    /* 문의하기: 폼과 사진 칸을 화면 너비에 맞춰 나눔 */
+    .contact .inner {
+        grid-template-columns: 3fr 2fr;
+        column-gap: 40px;
     }
 }
 
@@ -537,11 +917,24 @@ fieldset.field label {
     }
 
     .gnb li {
-        margin-left: 0;
+        margin: 0;
     }
 
     .gnb a {
         padding: 12px 4px;
+    }
+
+    /* 로고: 1.5배면 버튼 옆에서 두 줄로 내려가서 조금 작게 */
+    .logo {
+        font-size: 26px;
+    }
+
+    .logo::before {
+        top: 8px;
+    }
+
+    .logo::after {
+        top: 4px;
     }
 
     /* 햄버거 버튼 보이기 */
@@ -549,27 +942,71 @@ fieldset.field label {
         display: inline-block;
     }
 
-    /* 메인: 글자와 여백 줄이기 */
-    .hero h1 {
-        font-size: 28px;
+    /* 메뉴를 펼치면 히어로 글자와 겹쳐서, 휴대폰에서는 헤더를 사진 위로 올리지 않음 */
+    .header.on-hero {
+        position: static;
+        color: var(--text);
     }
 
-    .hero p {
+    .on-hero .theme-btn,
+    .on-hero .menu-btn {
+        color: var(--text);
+        border-color: var(--border);
+    }
+
+    /* 메인: 글자와 여백 줄이기 */
+    .hero {
+        min-height: 80vh;
+        padding: 40px 20px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-text p {
         font-size: 16px;
     }
 
-    .program,
-    .photo,
+    /* 버튼 두 개가 한 줄에 들어가게 조금 작게 */
+    .hero-btn {
+        padding: 10px 16px;
+        font-size: 15px;
+    }
+
     .story,
-    .cta {
+    .program,
+    .picnic,
+    .season,
+    .review,
+    .faq {
+        padding: 40px 20px;
+    }
+
+    .story {
+        padding-top: 64px;
+    }
+
+    .photo {
         padding: 56px 20px;
     }
 
-    .program h2,
-    .photo h2,
-    .story h2,
-    .cta h2 {
-        font-size: 26px;
+    .cta {
+        padding: 40px 20px 64px;
+    }
+
+    main h2 {
+        font-size: 42px;
+    }
+
+    /* 이야기: 사진 위, 글 아래 */
+    .story .inner {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .story .quote {
+        font-size: 19px;
     }
 
     /* 체험 카드를 1칸으로 */
@@ -577,10 +1014,82 @@ fieldset.field label {
         grid-template-columns: 1fr;
     }
 
-    /* 이야기: 사진 위, 글 아래 */
-    .story .inner {
+    /* 피크닉: 글 위, 사진 아래 */
+    .picnic .inner {
         grid-template-columns: 1fr;
-        gap: 24px;
+    }
+
+    .picnic-text {
+        padding: 32px 24px;
+    }
+
+    .picnic h2 {
+        font-size: 39px;
+    }
+
+    .picnic-photo {
+        min-height: 220px;
+    }
+
+    /* 시즌 표: 칸이 좁아서 글자를 줄이고 '월'은 숨김 */
+    .season-box {
+        padding: 12px;
+    }
+
+    .season table {
+        border-spacing: 2px;
+    }
+
+    .season th {
+        font-size: 11px;
+    }
+
+    .season th span {
+        display: none;
+    }
+
+    .season .name {
+        width: 64px;
+        font-size: 12px;
+    }
+
+    .season td {
+        height: 24px;
+        border-radius: 4px;
+    }
+
+    /* 후기와 자주 묻는 질문은 한 칸으로 */
+    .review-list {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .faq .inner {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .faq-q {
+        font-size: 16px;
+    }
+
+    /* 문의 안내: 글 아래에 버튼 */
+    .cta .inner {
+        display: block;
+        padding: 32px 24px;
+    }
+
+    .cta h2 {
+        font-size: 42px;
+    }
+
+    .cta p {
+        font-size: 16px;
+    }
+
+    .cta-btn {
+        margin-top: 20px;
+        margin-left: 0;
     }
 
     /* 푸터: 세 칸을 세로로 */
@@ -603,6 +1112,21 @@ fieldset.field label {
     }
 
     .contact h1 {
-        font-size: 28px;
+        font-size: 42px;
+    }
+
+    /* 문의하기: 한 칸으로, 사진은 안내 문구와 폼 사이 */
+    .contact .inner {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "title"
+            "text"
+            "photo"
+            "form";
+    }
+
+    .contact-photo {
+        height: 200px;
+        margin-bottom: 24px;
     }
 }
