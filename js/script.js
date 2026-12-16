@@ -27,7 +27,7 @@ menuBtn.addEventListener('click', function () {
     gnb.classList.toggle('open');
 });
 
-// 메뉴를 고르면 메뉴 닫기
+// 메뉴를 고르면 닫힘
 gnbLinks.forEach(function (link) {
     link.addEventListener('click', function () {
         gnb.classList.remove('open');
