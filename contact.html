@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>문의하기 | 금자삼춘네 귤밭</title>
     <meta name="description" content="금자삼춘네 귤밭 체험 문의">
+    <!-- 달력 CSS, crossorigin은 다른 사이트의 CSS를 JS가 읽을 수 있게 하는 것 (좁은 화면에서 달력 위치를 맞출 때 필요함) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css" crossorigin="anonymous">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -35,7 +36,7 @@
     </header>
 
     <main>
-        <!-- 문의하기 (왼쪽 안내, 오른쪽 종이에 폼) -->
+        <!-- 문의하기 -->
         <section class="ask">
             <div class="inner">
                 <div class="ask-side">
@@ -65,7 +66,7 @@
                     <div class="tape"></div>
                     <p class="ask-note">* 표시는 꼭 적어 주세요.</p>
                     <form>
-                        <!-- 이름과 연락처는 한 줄에 -->
+                        <!-- 이름이랑 연락처는 한 줄에 놓음 -->
                         <div class="field-row">
                             <div class="field" id="name-field">
                                 <label for="name">이름 *</label>
@@ -86,7 +87,7 @@
                             <p class="msg">이메일을 맞게 적어 주세요.</p>
                         </div>
 
-                        <!-- 체험 종류: 누르면 JS가 selected 클래스를 붙여 고른 표시를 함 -->
+                        <!-- 체험 종류, 사진 누르면 골라짐 -->
                         <fieldset class="field">
                             <legend>체험 종류</legend>
                             <div class="program-list">
@@ -118,7 +119,7 @@
                             </div>
                         </fieldset>
 
-                        <!-- 인원, 날짜, 시간은 한 줄에 -->
+                        <!-- 인원, 날짜, 시간은 한 줄에 놓음 -->
                         <div class="field-row three">
                             <div class="field">
                                 <label for="people">인원</label>
@@ -173,11 +174,11 @@
         </div>
     </footer>
 
-    <!-- 성공 모달 -->
+    <!-- 성공 모달, 다 적고 보내기 누르면 뜸 -->
     <div class="modal">
         <div class="modal-box">
             <h2>문의가 접수되었습니다</h2>
-            <!-- 빈 칸은 보내기를 누를 때 JS가 적은 내용으로 채움 -->
+            <!-- span은 JS랑 연결, 적은 이름이랑 날짜가 들어감 -->
             <p><span class="modal-name"></span> 님, <span class="modal-date"></span> <span class="modal-program"></span> 문의를 받았어요.</p>
             <p>하루 안에 적어 주신 이메일로 연락드릴게요.</p>
             <button type="button" class="close">닫기</button>
