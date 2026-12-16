@@ -68,7 +68,7 @@ submitBtn.addEventListener('click', function () {
     }
 
     // 이메일
-    // type="email"인 칸은 비었거나 형식이 틀리면 브라우저가 :invalid 상태로 봄
+    // 비어 있으면 required 때문에, 형식이 틀리면 type="email" 때문에 브라우저가 :invalid 상태로 봄
     // 그래서 #email:invalid가 찾아지면 에러, 맞게 적으면 못 찾아서 null이 됨
     if (document.querySelector('#email:invalid') !== null) {
         emailField.classList.add('error');
