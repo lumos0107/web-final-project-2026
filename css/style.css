@@ -1406,3 +1406,208 @@ main h2 {
         font-size: 18px;
     }
 }
+
+/* 메인: 찾아오는 길 (왼쪽 제주도 약도, 오른쪽 안내) */
+.way {
+    padding: 80px 40px 100px;
+}
+
+.way .inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 72px;
+    align-items: center;
+}
+
+/* 약도: 장소 이름(.spot)의 기준이 되게 relative */
+.way-map {
+    position: relative;
+}
+
+.way-map img {
+    display: block;
+    width: 100%;
+}
+
+.way-text p {
+    margin-bottom: 28px;
+    font-size: 19px;
+}
+
+/* 안내: 왼쪽에 항목 이름, 오른쪽에 내용 */
+.way-info {
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.way-info div {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+}
+
+.way-info dt {
+    font-weight: 700;
+}
+
+.way .text-link {
+    margin-left: 0;
+}
+
+/* 약도 위 장소 이름: 섬 바탕이 두 모드 모두 밝아서 글자는 늘 진한 색 */
+.spot {
+    position: absolute;
+    font-family: 'Gaegu', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #3b4234;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+}
+
+.airport {
+    top: 32.3%;
+    left: 41%;
+}
+
+.halla {
+    top: 55.3%;
+    left: 46%;
+}
+
+.sungsan {
+    top: 42.2%;
+    left: 84.7%;
+}
+
+.seogwi {
+    top: 72%;
+    left: 45.3%;
+}
+
+.namjo {
+    top: 40.6%;
+    left: 68.9%;
+}
+
+.hour {
+    top: 25.4%;
+    left: 60.4%;
+}
+
+.half {
+    top: 67.4%;
+    left: 53.7%;
+}
+
+/* 걸리는 시간은 귤색 */
+.hour,
+.half {
+    font-size: 26px;
+    color: #c2510f;
+}
+
+/* 우리 밭 이름은 흰 이름표 */
+.farm {
+    top: 76.9%;
+    left: 72.6%;
+    padding: 6px 18px;
+    font-size: 26px;
+    color: #1d2318;
+    background: #ffffff;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(40, 35, 20, 0.22);
+}
+
+/* 반응형: 넓은 화면 */
+@media (min-width: 1920px) {
+    .way-info {
+        font-size: 20px;
+    }
+
+    .way-info div {
+        grid-template-columns: 170px 1fr;
+    }
+
+    .spot {
+        font-size: 28px;
+    }
+
+    .hour,
+    .half {
+        font-size: 30px;
+    }
+
+    .farm {
+        padding: 8px 22px;
+        font-size: 34px;
+    }
+}
+
+/* 반응형: 작은 노트북 (안내 글 자리를 넓히고, 약도가 작아지는 만큼 글자도 작게) */
+@media (max-width: 1339px) {
+    .way .inner {
+        grid-template-columns: 3fr 2fr;
+        gap: 48px;
+    }
+
+    .spot {
+        font-size: 18px;
+    }
+
+    .hour,
+    .half {
+        font-size: 20px;
+    }
+
+    .farm {
+        padding: 5px 14px;
+        font-size: 21px;
+    }
+}
+
+/* 반응형: 태블릿 */
+@media (max-width: 1023px) {
+    .way .inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+}
+
+/* 반응형: 휴대폰 (자리가 좁아서 이름 네 개는 숨김) */
+@media (max-width: 767px) {
+    .way {
+        padding: 48px 20px 56px;
+    }
+
+    .way-text p {
+        font-size: 17px;
+    }
+
+    .way-info div {
+        grid-template-columns: 1fr;
+        gap: 2px;
+        padding: 14px 0;
+    }
+
+    .spot {
+        font-size: 16px;
+    }
+
+    .sungsan,
+    .namjo,
+    .hour,
+    .half {
+        display: none;
+    }
+
+    .farm {
+        top: 82%;
+        left: 76%;
+        padding: 3px 10px;
+        font-size: 17px;
+    }
+}
