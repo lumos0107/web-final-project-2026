@@ -89,6 +89,7 @@ main {
     font-weight: 700;
 }
 
+/* 귤 그림이랑 이름 사이 띄움 */
 .logo img {
     margin-right: 4px;
 }
@@ -130,6 +131,7 @@ main {
     transition: border-color 0.2s;
 }
 
+/* 투명하던 밑줄에 색을 넣는 것, border-bottom-color는 아래 선 색만 바꿈 */
 .gnb a:hover {
     border-bottom-color: var(--primary);
 }
@@ -171,6 +173,7 @@ main {
     display: flex;
 }
 
+/* 오른쪽에만 여백 줘서 세 개 사이를 띄움 */
 .footer dl div {
     margin-right: 80px;
 }
@@ -332,6 +335,7 @@ span.flatpickr-weekday,
     color: var(--text);
 }
 
+/* 마우스 올린 날짜 */
 .flatpickr-day:hover {
     background: var(--border);
     border-color: var(--border);
@@ -527,6 +531,7 @@ fieldset.field {
 
 /* 히어로, 사진을 화면 가득 깖 */
 /* 글자가 잘 보이게 사진 위에 검정을 겹침, 글자 있는 왼쪽이랑 아래만 어둡게 함 */
+/* flex-end는 아래쪽에 붙이는 것, 그래서 글자가 사진 아래에 있음 */
 .hero {
     display: flex;
     align-items: flex-end;
@@ -542,7 +547,7 @@ fieldset.field {
     width: 100%;
 }
 
-/* 제목은 왼쪽, 소개 글은 오른쪽에 놓음 */
+/* 제목은 왼쪽, 소개 글은 오른쪽에 놓고 아래쪽을 맞춤 */
 .hero-top {
     display: flex;
     flex-wrap: wrap;
@@ -550,6 +555,7 @@ fieldset.field {
     align-items: flex-end;
 }
 
+/* 제목이랑 소개 글이 너무 붙지 않게 함 */
 .hero-title {
     margin-right: 40px;
 }
@@ -599,7 +605,7 @@ fieldset.field {
     transform: translateY(1px);
 }
 
-/* 밑줄 있는 링크, 올리면 밑줄이 굵어짐 */
+/* 밑줄 있는 링크, 버튼 옆에 있어서 왼쪽을 띄움 */
 .text-link {
     display: inline-block;
     margin-left: 24px;
@@ -609,6 +615,7 @@ fieldset.field {
     transition: 0.2s;
 }
 
+/* 올리면 아래 선만 굵어짐, 굵어진 2px만큼 아래 여백을 줄여서 높이는 그대로임 */
 .text-link:hover {
     padding-bottom: 2px;
     border-bottom-width: 4px;
@@ -691,6 +698,7 @@ main h2 {
 }
 
 /* 섹션 제목 줄, 제목은 왼쪽 안내 문구는 오른쪽 */
+/* auto는 제목 길이만큼, 1fr은 남은 자리 전부 쓰는 것, end는 아래쪽을 맞추는 것 */
 .section-head {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -762,7 +770,7 @@ main h2 {
     padding-bottom: 40px;
 }
 
-/* 사진 너비를 줄여서 양옆 사진이 조금 보임 */
+/* swiper-slide는 사진 한 장, 너비를 줄여서 양옆 사진이 조금 보임 */
 .photo .swiper-slide {
     width: 58%;
 }
@@ -776,6 +784,7 @@ main h2 {
     transition: opacity 0.3s;
 }
 
+/* 가운데 사진만 흐린 것 없앰 */
 .photo .swiper-slide-active img {
     opacity: 1;
 }
@@ -785,6 +794,7 @@ main h2 {
     background: var(--text);
 }
 
+/* 지금 사진의 점만 귤색으로 함 */
 .swiper-pagination-bullet-active {
     background: var(--primary);
 }
@@ -849,6 +859,7 @@ main h2 {
     text-align: center;
 }
 
+/* 후기 글은 명조로 함 */
 .review-text {
     margin-bottom: 12px;
     font-family: 'Noto Serif KR', serif;
@@ -899,6 +910,7 @@ main h2 {
     color: var(--primary);
 }
 
+/* 질문이 길어도 화살표랑 안 붙게 함 */
 .faq-q img {
     margin-left: 16px;
     transition: transform 0.2s;
@@ -946,7 +958,7 @@ main h2 {
     opacity: 0.9;
 }
 
-/* 버튼 글자가 두 줄 되는 것 막음 */
+/* 글이랑 띄우고, 버튼 글자가 두 줄 되는 것 막음 */
 .cta .btn {
     margin-left: 24px;
     white-space: nowrap;
@@ -1137,6 +1149,7 @@ main h2 {
         background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.65) 42%, rgba(0, 0, 0, 0.75)), url("../images/hero.jpg");
     }
 
+    /* 소개 글이 제목 아래로 내려와서 오른쪽 여백 뺌 */
     .hero-title {
         margin-right: 0;
     }
@@ -1157,6 +1170,7 @@ main h2 {
         padding: 12px 22px;
     }
 
+    /* 화면이 좁아서 버튼이랑 사이를 줄임 */
     .text-link {
         margin-left: 16px;
     }
@@ -1176,6 +1190,7 @@ main h2 {
         padding: 56px 20px;
     }
 
+    /* 휴대폰은 가운데 사진을 더 넓게 함 */
     .photo .swiper-slide {
         width: 80%;
     }
@@ -1260,6 +1275,7 @@ main h2 {
         font-size: 18px;
     }
 
+    /* 버튼이 글 아래로 내려와서 왼쪽 말고 위를 띄움 */
     .cta .btn {
         margin-top: 24px;
         margin-left: 0;
@@ -1274,6 +1290,7 @@ main h2 {
         display: block;
     }
 
+    /* 세로라서 오른쪽 말고 아래를 띄움 */
     .footer dl div {
         margin-right: 0;
         margin-bottom: 12px;
@@ -1355,6 +1372,7 @@ main h2 {
     gap: 24px;
 }
 
+/* 왼쪽 번호, 명조로 작게 함 */
 .step-num {
     padding-top: 10px;
     font-family: 'Noto Serif KR', serif;
@@ -1448,6 +1466,7 @@ main h2 {
 }
 
 /* 5kg은 작게, 10kg은 크게 함 */
+/* end라서 크기가 달라도 아래쪽이 맞음 */
 .box-list {
     display: grid;
     grid-template-columns: 4fr 5fr;
@@ -1594,6 +1613,7 @@ main h2 {
     font-weight: 700;
 }
 
+/* 여기는 옆에 버튼이 없어서 왼쪽 여백 뺌 */
 .way .text-link {
     margin-left: 0;
 }
