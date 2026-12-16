@@ -1271,3 +1271,138 @@ main h2 {
         font-size: 15px;
     }
 }
+
+/* 메인: 귤 택배 (왼쪽 글과 버튼, 오른쪽에 크기가 다른 상자 사진 두 장) */
+.delivery {
+    padding: 80px 40px 100px;
+}
+
+.delivery .inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.delivery h2 {
+    margin-bottom: 20px;
+}
+
+.delivery-text p {
+    margin-bottom: 28px;
+    font-size: 19px;
+}
+
+/* 버튼: 사진에 붙인 테이프처럼 노란색, 살짝 기울임. 올리면 똑바로 섬 */
+.delivery .btn {
+    background: #f6d36b;
+    border-radius: 0;
+    transform: rotate(-1.5deg);
+}
+
+.delivery .btn:hover {
+    transform: rotate(0deg);
+}
+
+/* 5kg은 작게, 10kg은 크게 */
+.box-list {
+    display: grid;
+    grid-template-columns: 4fr 5fr;
+    gap: 48px;
+    align-items: end;
+}
+
+.box-list li {
+    position: relative;
+    padding: 18px 18px 24px;
+    color: #1d2318;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(60, 45, 30, 0.16);
+    transform: rotate(-1.2deg);
+    transition: transform 0.3s;
+}
+
+.box-list .big {
+    transform: rotate(1deg);
+}
+
+.box-list li:hover {
+    transform: translateY(-4px);
+}
+
+.box-list .big .tape {
+    background: #f9b27c;
+}
+
+.box-list img {
+    display: block;
+    width: 100%;
+}
+
+.box-name {
+    margin-top: 16px;
+    font-family: 'Gaegu', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.box-price {
+    font-size: 21px;
+    font-weight: 700;
+    color: #c2510f;
+}
+
+/* 반응형: 넓은 화면 */
+@media (min-width: 1920px) {
+    .box-name {
+        font-size: 42px;
+    }
+
+    .box-price {
+        font-size: 25px;
+    }
+}
+
+/* 반응형: 태블릿 */
+@media (max-width: 1023px) {
+    .delivery .inner {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+}
+
+/* 반응형: 휴대폰 */
+@media (max-width: 767px) {
+    .delivery {
+        padding: 48px 20px 56px;
+    }
+
+    .box-list {
+        gap: 16px;
+    }
+
+    .box-list li {
+        padding: 10px 10px 16px;
+    }
+
+    .box-list .tape {
+        top: -12px;
+        width: 72px;
+        height: 22px;
+    }
+
+    .delivery-text p {
+        font-size: 17px;
+    }
+
+    .box-name {
+        margin-top: 10px;
+        font-size: 27px;
+    }
+
+    .box-price {
+        font-size: 18px;
+    }
+}
